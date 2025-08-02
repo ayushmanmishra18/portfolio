@@ -91,8 +91,8 @@ const projects = [
     title: "YTBuddy - YouTube Summarizer & Chatbot",
     year: "2025",
     description:
-      "Extracts video transcripts and provides multilingual summarization with interactive chatbot capabilities",
-    tech: ["Python", "LangChain", "Gemini API", "YouTube API"],
+      "Extracts video transcripts and provides multilingual summarization with interactive chatbot capabilities (Deployed Locally)",
+    tech: ["Python", "LangChain", "Gemini API", "Whisper"],
     githubUrl: "https://github.com/ayushmanmishra18/ytBuddy",
     highlights: [
       "YouTube Transcript API with Whisper fallback",
@@ -104,7 +104,7 @@ const projects = [
     icon: "📺",
   },
   {
-    title: "MyShop - MERN E-Commerce Platform",
+    title: "MyShop - MERN E-Commerce Platform(In Progress)",
     year: "2025",
     description: "Full-stack e-commerce platform with 100+ products, JWT auth, and AI chatbot for query resolution",
     tech: ["React", "Node.js", "MongoDB", "Stripe", "OpenAI"],
@@ -488,47 +488,78 @@ export default function Portfolio() {
             whileInView="animate"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="max-w-4xl mx-auto"
+            className="max-w-5xl mx-auto"
           >
-            <Card className="relative overflow-hidden bg-gradient-to-br from-yellow-500/10 via-orange-500/10 to-red-500/10 backdrop-blur-md border border-yellow-500/20 shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/5 to-red-500/5" />
+            <Card className="relative overflow-hidden bg-white/5 backdrop-blur-md border border-yellow-500/20 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-[1.02]">
+              <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-orange-500/10 to-red-500/10 opacity-20" />
 
-              <CardHeader className="relative z-10">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <CardTitle className="text-3xl font-bold text-white mb-4 flex items-center gap-3">
-                      <div className="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+              {/* Decorative elements */}
+              <div className="absolute top-4 right-4 w-20 h-20 bg-gradient-to-r from-yellow-400/20 to-orange-500/20 rounded-full blur-xl" />
+              <div className="absolute bottom-4 left-4 w-16 h-16 bg-gradient-to-r from-orange-400/20 to-red-500/20 rounded-full blur-lg" />
+
+              <CardHeader className="relative z-10 pb-6">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                  <div className="flex-1">
+                    <CardTitle className="text-2xl md:text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                      <div className="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
                         <Award className="w-6 h-6 text-white" />
                       </div>
-                      Smart India Hackathon 2024 - Cyber Triage Tool
+                      <div>
+                        <div className="text-2xl md:text-3xl">Smart India Hackathon 2024</div>
+                        <div className="text-lg text-gray-300 font-normal">Cyber Triage Tool</div>
+                      </div>
                     </CardTitle>
-                    <div className="flex items-center gap-4 mb-4">
-                      <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white border-0 text-sm px-4 py-2">
+
+                    <div className="flex flex-wrap items-center gap-4 mb-4">
+                      <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white border-0 text-sm px-4 py-2 shadow-lg">
                         🏆 Internal Winner
                       </Badge>
-                      <div className="flex items-center gap-2 text-gray-300">
+                      <div className="flex items-center gap-2 text-gray-300 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
                         <Calendar className="w-4 h-4" />
-                        <span>Sep 2024 - Nov 2024</span>
+                        <span className="text-sm font-medium">Sep 2024 - Nov 2024</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </CardHeader>
 
-              <CardContent className="relative z-10">
-                <ul className="space-y-4">
+              <CardContent className="relative z-10 pt-0">
+                <div className="grid md:grid-cols-2 gap-6">
                   {[
-                    "Designed and deployed an automated triage system using Autopsy and SleuthKit, reducing forensic analysis time by 40%",
-                    "Parsed 500+ disk images and extracted 10K+ artifacts (registry hives, logs, metadata) for threat investigation",
-                    "Integrated VirusTotal and MISP for real-time threat intelligence, boosting malware detection accuracy",
-                    "Led a 4-member Agile team; conducted code reviews, sprint planning, and implemented 200+ unit tests in Jest",
+                    {
+                      icon: "⚡",
+                      title: "Performance Boost",
+                      description: "Reduced forensic analysis time by 40% using Autopsy and SleuthKit",
+                    },
+                    {
+                      icon: "🔍",
+                      title: "Data Processing",
+                      description: "Parsed 500+ disk images and extracted 10K+ artifacts for investigation",
+                    },
+                    {
+                      icon: "🛡️",
+                      title: "Threat Intelligence",
+                      description: "Integrated VirusTotal and MISP for real-time malware detection",
+                    },
+                    {
+                      icon: "👥",
+                      title: "Team Leadership",
+                      description: "Led 4-member Agile team with 200+ unit tests in Jest",
+                    },
                   ].map((achievement, index) => (
-                    <li key={index} className="flex items-start gap-4">
-                      <div className="w-3 h-3 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mt-2 flex-shrink-0" />
-                      <span className="text-gray-200 leading-relaxed">{achievement}</span>
-                    </li>
+                    <motion.div
+                      key={index}
+                      className="flex items-start gap-4 p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-all duration-300"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="text-2xl">{achievement.icon}</div>
+                      <div>
+                        <h4 className="font-semibold text-white mb-1">{achievement.title}</h4>
+                        <p className="text-gray-300 text-sm leading-relaxed">{achievement.description}</p>
+                      </div>
+                    </motion.div>
                   ))}
-                </ul>
+                </div>
               </CardContent>
             </Card>
           </motion.div>
@@ -631,16 +662,21 @@ export default function Portfolio() {
             whileInView="animate"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto"
+            className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto"
           >
+            {/* Education Card */}
             <motion.div variants={fadeInUp}>
-              <Card className="h-full relative overflow-hidden bg-gradient-to-br from-green-500/10 via-blue-500/10 to-purple-500/10 backdrop-blur-md border border-green-500/20 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-blue-500/5" />
+              <Card className="h-full relative overflow-hidden bg-white/5 backdrop-blur-md border border-green-500/20 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-[1.02]">
+                <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-blue-500/10 to-purple-500/10 opacity-20" />
+
+                {/* Decorative elements */}
+                <div className="absolute top-4 right-4 w-16 h-16 bg-gradient-to-r from-green-400/20 to-blue-500/20 rounded-full blur-lg" />
+                <div className="absolute bottom-4 left-4 w-12 h-12 bg-gradient-to-r from-blue-400/20 to-purple-500/20 rounded-full blur-md" />
 
                 <CardHeader className="relative z-10">
                   <CardTitle className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
-                    <div className="w-8 h-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center">
-                      <span className="text-white font-bold">🎓</span>
+                    <div className="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                      <span className="text-white font-bold text-lg">🎓</span>
                     </div>
                     Education
                   </CardTitle>
@@ -653,69 +689,126 @@ export default function Portfolio() {
                       degree: "B.Tech in Computer Science",
                       year: "2023 - 2027",
                       gradient: "from-blue-400 to-purple-500",
+                      status: "Current",
+                      icon: "🏛️",
                     },
                     {
                       school: "AIMS International School, Gonda",
                       degree: "12th Grade (CBSE) - 82%",
                       year: "2021 - 2022",
                       gradient: "from-green-400 to-blue-500",
+                      status: "Completed",
+                      icon: "📚",
                     },
                     {
                       school: "AIMS International School, Gonda",
                       degree: "10th Grade (CBSE) - 90%",
                       year: "2019 - 2020",
                       gradient: "from-purple-400 to-pink-500",
+                      status: "Completed",
+                      icon: "📖",
                     },
                   ].map((edu, index) => (
-                    <div key={index} className="p-4 bg-white/5 rounded-lg border border-white/10">
-                      <h3 className="font-semibold text-white mb-1">{edu.school}</h3>
-                      <p className={`bg-gradient-to-r ${edu.gradient} bg-clip-text text-transparent font-medium`}>
-                        {edu.degree}
-                      </p>
-                      <p className="text-sm text-gray-400">{edu.year}</p>
-                    </div>
+                    <motion.div
+                      key={index}
+                      className="p-5 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-all duration-300"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="text-2xl">{edu.icon}</div>
+                        <div className="flex-1">
+                          <h3 className="font-semibold text-white mb-2 leading-tight">{edu.school}</h3>
+                          <p
+                            className={`bg-gradient-to-r ${edu.gradient} bg-clip-text text-transparent font-medium mb-2`}
+                          >
+                            {edu.degree}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <p className="text-sm text-gray-400">{edu.year}</p>
+                            <Badge className={`bg-gradient-to-r ${edu.gradient} text-white border-0 text-xs px-3 py-1`}>
+                              {edu.status}
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
                   ))}
                 </CardContent>
               </Card>
             </motion.div>
 
+            {/* Certifications Card */}
             <motion.div variants={fadeInUp}>
-              <Card className="h-full relative overflow-hidden bg-gradient-to-br from-orange-500/10 via-red-500/10 to-pink-500/10 backdrop-blur-md border border-orange-500/20 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-pink-500/5" />
+              <Card className="h-full relative overflow-hidden bg-white/5 backdrop-blur-md border border-orange-500/20 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-[1.02]">
+                <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-red-500/10 to-pink-500/10 opacity-20" />
+
+                {/* Decorative elements */}
+                <div className="absolute top-4 right-4 w-16 h-16 bg-gradient-to-r from-orange-400/20 to-red-500/20 rounded-full blur-lg" />
+                <div className="absolute bottom-4 left-4 w-12 h-12 bg-gradient-to-r from-red-400/20 to-pink-500/20 rounded-full blur-md" />
 
                 <CardHeader className="relative z-10">
                   <CardTitle className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
-                    <div className="w-8 h-8 bg-gradient-to-r from-orange-400 to-red-500 rounded-lg flex items-center justify-center">
-                      <span className="text-white font-bold">📜</span>
+                    <div className="w-10 h-10 bg-gradient-to-r from-orange-400 to-red-500 rounded-xl flex items-center justify-center shadow-lg">
+                      <span className="text-white font-bold text-lg">📜</span>
                     </div>
                     Certifications
                   </CardTitle>
                 </CardHeader>
 
                 <CardContent className="relative z-10">
-                  <div className="p-4 bg-white/5 rounded-lg border border-white/10">
-                    <h3 className="font-semibold text-white mb-2">The Complete 2024 Web Development Bootcamp</h3>
-                    <p className="bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent font-medium mb-2">
-                      Dr. Angela Yu (Udemy) - 2024
-                    </p>
-                    <p className="text-sm text-gray-300 mb-4">
-                      60+ hours full-stack course covering React, Node.js, MongoDB, PostgreSQL, REST APIs, and
-                      authentication
-                    </p>
+                  <motion.div
+                    className="p-6 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-all duration-300"
+                    whileHover={{ scale: 1.02 }}
+                  >
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="text-3xl">🚀</div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-white mb-2 text-lg">
+                          The Complete 2024 Web Development Bootcamp
+                        </h3>
+                        <p className="bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent font-medium mb-2">
+                          Dr. Angela Yu (Udemy) - 2024
+                        </p>
+                        <div className="flex items-center gap-2 mb-4">
+                          <Badge className="bg-gradient-to-r from-orange-500 to-red-500 text-white border-0 text-xs px-3 py-1">
+                            60+ Hours
+                          </Badge>
+                          <Badge className="bg-white/10 text-white border border-white/20 text-xs px-3 py-1">
+                            Full Stack
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mb-6">
+                      <h4 className="text-white font-medium mb-3">Course Coverage:</h4>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        {["React", "Node.js", "MongoDB", "PostgreSQL", "REST APIs", "Authentication"].map(
+                          (tech, index) => (
+                            <div key={index} className="flex items-center gap-2 text-gray-300">
+                              <div className="w-1.5 h-1.5 bg-gradient-to-r from-orange-400 to-red-500 rounded-full" />
+                              {tech}
+                            </div>
+                          ),
+                        )}
+                      </div>
+                    </div>
+
                     <Button
                       asChild
-                      className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white border-0 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                      className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white border-0 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
                       size="sm"
                     >
                       <Link
                         href="https://www.udemy.com/certificate/UC-57b166da-ddfc-4136-b508-bbbff38f681f/"
                         target="_blank"
                       >
-                        <ExternalLink className="w-3 h-3 mr-2" />
+                        <ExternalLink className="w-4 h-4 mr-2" />
                         View Certificate
+                        <Sparkles className="w-4 h-4 ml-2" />
                       </Link>
                     </Button>
-                  </div>
+                  </motion.div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -767,11 +860,11 @@ export default function Portfolio() {
           <p className="flex items-center justify-center gap-2">
             &copy; 2025 Ayushman Mishra. Built with
             <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent font-semibold">
-              Next.js
+             Passion 
             </span>
             and
             <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent font-semibold">
-              Tailwind CSS
+          Heart
             </span>
             <Sparkles className="w-4 h-4 text-purple-400" />
           </p>

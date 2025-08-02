@@ -4,9 +4,9 @@ import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.dev',
+  title: 'portfolio',
+  description: 'Ayushman Mishra - Full Stack Developer',
+  generator: 'ayushmanmishra18',
 }
 
 export default function RootLayout({
